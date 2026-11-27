@@ -89,44 +89,7 @@ InstaBox 免费机器默认空闲 30 分钟后自动暂停；是否可以调整�
 
 6. 访问 `https://<worker 名称>.<你的子域>.workers.dev`，输入 `ADMIN_PASSWORD` 登录。
 
-### 方式二：wrangler CLI
 
-```bash
-npm install -g wrangler
-wrangler login
-
-wrangler deploy
-
-wrangler secret put INSTABOX_API_KEY
-wrangler secret put ADMIN_PASSWORD
-wrangler secret put UPSTASH_REDIS_REST_URL
-wrangler secret put UPSTASH_REDIS_REST_TOKEN
-```
-
-CLI 部署前，将 `wrangler.example.toml` 复制为 `wrangler.toml`，修改 Worker 名称。配置示例：
-
-```toml
-name = "instabox-panel"
-main = "worker.js"
-compatibility_date = "2026-10-01"
-
-[triggers]
-crons = ["*/15 * * * *"]
-
-[vars]
-KEEPALIVE_INTERVAL_MINUTES = "15"
-```
-
-## 环境变量
-
-| 变量 | 必填 | 说明 |
-|---|---|---|
-| `INSTABOX_API_KEY` | 二选一 | 旧单账号配置，对应账号 ID `default`；可与下面的账号数组同时使用 |
-| `INSTABOX_ACCOUNTS` | 二选一 | Secret，账号 JSON 数组，格式见下文；至少配置一个账号 |
-| `KEEPALIVE_INTERVAL_MINUTES` | 否 | Cron 的分钟步长，默认 `15`，范围 1–30；须与 Cron 同时修改 |
-| `ADMIN_PASSWORD` | 是 | 面板登录密码，所有 `/api` 请求通过 `X-Panel-Auth` 头校验 |
-| `UPSTASH_REDIS_REST_URL` | 是 | 形如 `https://xxx.upstash.io` |
-| `UPSTASH_REDIS_REST_TOKEN` | 是 | Upstash 数据库的 REST Token |
 
 ## 接入第二个账号
 
@@ -264,16 +227,4 @@ npm test
 - Workers 文档 <https://developers.cloudflare.com/workers/>
 - Cron 触发器 <https://developers.cloudflare.com/workers/configuration/cron-triggers/>
 
-## 社区支持
-
-学 AI , 上 L 站：[LinuxDO](https://linux.do)
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=lizhenmiao%2Finstabox-keepalive&type=timeline&logscale=&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lizhenmiao/instabox-keepalive&type=timeline&theme=dark&logscale&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lizhenmiao/instabox-keepalive&type=timeline&logscale&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lizhenmiao/instabox-keepalive&type=timeline&logscale&legend=bottom-right" />
- </picture>
-</a>
+原版：https://github.com/lizhenmiao/instabox-keepalive
